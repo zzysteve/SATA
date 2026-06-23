@@ -1,0 +1,9 @@
+[submodule "src/fairmotion"]
+	path = src/fairmotion
+	url = https://github.com/zzysteve/fairmotion.git
+[submodule "src/mdm"]
+	path = src/mdm
+	url = https://github.com/zzysteve/SATA-motion-diffusion-model.git
+[submodule "src/momask-preenc"]
+	path = src/momask-preenc
+	url = https://github.com/zzysteve/SATA-momask-codes.git
