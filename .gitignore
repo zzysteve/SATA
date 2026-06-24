@@ -1,0 +1,13 @@
+data/
+result/
+src/mdm/save/
+src/momask-preenc/checkpoints/
+__pycache__/
+gradio/output/
+.vscode/
+.gradio/
+gradio/.gradio/
+*.pyc
+*.egg-info/
+.gradio_tmp/
+gradio/.gradio_tmp/

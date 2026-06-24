@@ -1,6 +1,6 @@
 [submodule "src/fairmotion"]
 	path = src/fairmotion
-	url = https://github.com/zzysteve/fairmotion.git
+	url = https://github.com/zzysteve/SATA-fairmotion.git
 [submodule "src/mdm"]
 	path = src/mdm
 	url = https://github.com/zzysteve/SATA-motion-diffusion-model.git
