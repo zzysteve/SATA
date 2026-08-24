@@ -58,3 +58,13 @@ python scripts/patch_chumpy.py
 # Gradio demo dependencies.
 python -m pip install gradio
 python -m pip install scikit-learn
+
+# T2M model training dependencies.
+python -m pip install blobfile
+python -m pip install spacy
+python -m pip install moviepy==1.0.3
+python -m pip install proglog==0.1.12
+
+# Data processing dependencies.
+python -m pip install toml==0.10.2
+python -m pip install easydict==1.13

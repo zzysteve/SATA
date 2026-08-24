@@ -30,6 +30,24 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def should_skip(path: Path) -> bool:
+    return (
+        "__pycache__" in path.parts
+        or path.suffix == ".pyc"
+        or path.name == ".DS_Store"
+        or path.is_symlink()
+    )
+
+
+def iter_asset_files(root: Path):
+    for rel_dir in REQUIRED_DIRS:
+        asset_dir = root / rel_dir
+        for path in sorted(asset_dir.rglob("*")):
+            if path.is_dir() or should_skip(path):
+                continue
+            yield path
+
+
 def main() -> None:
     args = parse_args()
     root = repo_root()
@@ -40,16 +58,8 @@ def main() -> None:
         raise SystemExit("Missing required asset directories:\n" + "\n".join(f"  {path}" for path in missing))
 
     output.parent.mkdir(parents=True, exist_ok=True)
-    data_dir = root / "data"
-
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as archive:
-        for path in sorted(data_dir.rglob("*")):
-            if path.is_dir():
-                continue
-            if "__pycache__" in path.parts:
-                continue
-            if path.suffix == ".pyc" or path.name == ".DS_Store":
-                continue
+        for path in iter_asset_files(root):
             archive.write(path, path.relative_to(root))
 
     print(output)

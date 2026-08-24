@@ -1,0 +1,55 @@
+# Licensed or downloaded inputs
+**/amass_data/
+**/body_models/
+**/smpl*/
+**/vendor/
+**/third_party/
+
+# Generated motion datasets and exchange directories
+**/workspace/
+**/windows_bundle*/
+**/windows_exchange/
+**/input_bvh/
+**/processed_bvh/
+**/return_to_ubuntu/
+**/work/
+**/motion/
+**/character/
+**/result/
+**/bvh_data*/
+
+# Generated data and archives
+**/*.bvh
+**/*.npy
+**/*.npz
+**/*.pt
+**/*.pth
+**/*.pkl
+**/*.zip
+**/*.7z
+**/*.tar
+**/*.tar.gz
+**/*.tgz
+**/*.log
+**/*.bak
+**/*.part
+**/*.csv
+
+# Required CSV assets
+!AT-HumanML3D/00_amass_to_bvh/index.csv
+!AT-HumanML3D/01_pre_mobu/mapping_amass_mobu.csv
+!AT-AniMo4D/02_prepare_bvh/manifest.csv
+
+# SAME/MotionBuilder generated manifests
+**/fileList.txt
+**/filelist.txt
+**/character.txt
+**/pair.txt
+**/pair_recon.txt
+
+# Python and editor files
+**/__pycache__/
+**/*.py[cod]
+.DS_Store
+.idea/
+.vscode/

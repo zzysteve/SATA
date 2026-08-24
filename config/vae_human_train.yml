@@ -1,0 +1,81 @@
+train_data:
+  dir: AT-HumanML3D_train_retarget/motion/processed
+  mask: []
+
+representation:
+  skel: [lo, go, tf]
+  pose: [q, p, r, pv, qv, c]
+  out: [r, q, c]
+
+model:
+  z_dim: 128
+  Encoder:
+      type: GPSEncTemporal
+      hidden_dim: 256
+      num_layers: 3
+      heads: 4
+      attn_type: multihead
+      attn_kwargs:
+        dropout: 0.1
+
+      temporal_type: transformer
+      temporal_num_heads: 4
+      temporal_dropout: 0.1
+      temporal_ff_dim_multiplier: 2
+      use_temporal_pos_encoding: True
+      pos_encoding_type: sinusoidal
+      max_seq_len: 512
+      consq_n: 64
+      sample_posterior: True
+  Decoder:
+      type: GPSDecTemporal
+      hidden_dim: 256
+      num_layers: 3
+      heads: 4
+      attn_type: multihead
+      attn_kwargs:
+        dropout: 0.1
+
+      temporal_type: transformer
+      temporal_num_heads: 4
+      temporal_dropout: 0.1
+      temporal_ff_dim_multiplier: 2
+      use_temporal_pos_encoding: True
+      pos_encoding_type: sinusoidal
+      max_seq_len: 512
+      consq_n: 64
+
+train:
+  consq_n: 64
+  min_motion_lens: 20
+  batch_size: 16
+  num_workers: 2
+  grad_max_norm: 0.5
+  learning_rate: 0.0003
+  
+  lr_schedule: 
+    type: exponential
+    gamma: 0.99
+    min: 0.01
+
+  epoch_num: 400
+  save_per: 5
+
+  copy_orig_contact: False
+
+  loss:
+    q: 5
+    p: 0.01
+    r: 10
+    pv: 1
+    c: 1
+    cv: 6
+    pen: 0.1
+    slide: 6
+    jerk: 0.2
+
+  metric: [qR, ra_xz, pa, slide, jerk, pen] 
+
+  vae_kl:
+    kl_weight: 0.000001
+    nll_loss_type: None
