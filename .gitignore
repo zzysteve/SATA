@@ -1,4 +1,6 @@
 data/
+!src/momask_same_reprod/data/
+!src/momask_same_reprod/data/**
 result/
 src/mdm/save/
 src/momask-preenc/checkpoints/
@@ -11,3 +13,7 @@ gradio/.gradio/
 *.egg-info/
 .gradio_tmp/
 gradio/.gradio_tmp/
+processed_data_for_gen/
+src/momask_same_reprod/dataset/
+src/momask_same_reprod/glove/
+src/momask_same_reprod/checkpoints/

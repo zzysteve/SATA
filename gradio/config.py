@@ -158,7 +158,7 @@ MOMASK_HUMAN_RES_NAME = 't2m_rvq'
 MOMASK_HUMAN_CHECKPOINTS_DIR = os.path.join(MOMASK_DIR, 'checkpoints')
 
 # SAME decoders for generated latent/code streams.
-SATA_HUMAN_GEN_EPOCH = 'vae_human/390'
+SATA_HUMAN_GEN_EPOCH = 'vae_human'
 SATA_HUMAN_RVQ_GEN_EPOCH = 'rvq_human'
 
 # Device for generation.

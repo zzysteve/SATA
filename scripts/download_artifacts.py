@@ -27,12 +27,15 @@ DEFAULT_ASSETS_GDRIVE_ID = os.environ.get("SATA_ASSETS_GDRIVE_ID", "")
 MODEL_PATTERNS = [
     "result/vae_merge/*",
     "result/vae_human/*",
+    "result/vae_animo/*",
     "result/rvq_human/*",
     "src/mdm/save/paper_vae_human_0125/*",
     "src/momask-preenc/checkpoints/t2m/t2m_base/*",
     "src/momask-preenc/checkpoints/t2m/t2m_base/model/*",
     "src/momask-preenc/checkpoints/t2m/t2m_rvq/*",
     "src/momask-preenc/checkpoints/t2m/t2m_rvq/model/*",
+    "src/momask_same_reprod/checkpoints/t2m/evaluator_meta/meta/*",
+    "src/momask_same_reprod/checkpoints/t2m/text_mot_match/model/*",
 ]
 
 REQUIRED_MODEL_FILES = [
@@ -41,7 +44,10 @@ REQUIRED_MODEL_FILES = [
     "result/vae_merge/last_model.pt",
     "result/vae_human/config.yaml",
     "result/vae_human/ms_dict.pt",
-    "result/vae_human/model_390.pt",
+    "result/vae_human/last_model.pt",
+    "result/vae_animo/config.yaml",
+    "result/vae_animo/ms_dict.pt",
+    "result/vae_animo/last_model.pt",
     "result/rvq_human/config.yaml",
     "result/rvq_human/ms_dict.pt",
     "result/rvq_human/last_model.pt",
@@ -51,6 +57,9 @@ REQUIRED_MODEL_FILES = [
     "src/momask-preenc/checkpoints/t2m/t2m_base/model/latest.tar",
     "src/momask-preenc/checkpoints/t2m/t2m_rvq/opt.txt",
     "src/momask-preenc/checkpoints/t2m/t2m_rvq/model/latest.tar",
+    "src/momask_same_reprod/checkpoints/t2m/evaluator_meta/meta/mean.npy",
+    "src/momask_same_reprod/checkpoints/t2m/evaluator_meta/meta/std.npy",
+    "src/momask_same_reprod/checkpoints/t2m/text_mot_match/model/finest.tar",
 ]
 
 REQUIRED_ASSET_FILES = [

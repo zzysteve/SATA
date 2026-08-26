@@ -1,0 +1,22 @@
+pelvis,Hips
+left_hip,LeftUpLeg
+left_knee, LeftLeg
+left_ankle, LeftFoot
+left_foot, LeftToe
+right_hip, RightUpLeg
+right_knee, RightLeg
+right_ankle, RightFoot
+right_foot, RightToe
+spine1, Spine
+spine2, Spine1
+spine3, Spine2
+neck, Neck
+head, Head
+left_collar, LeftShoulder
+left_shoulder, LeftArm
+left_elbow, LeftForeArm
+left_wrist, LeftHand
+right_collar, RightShoulder
+right_shoulder, RightArm
+right_elbow, RightForeArm
+right_wrist, RightHand

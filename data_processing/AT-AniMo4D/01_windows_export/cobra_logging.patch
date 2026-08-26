@@ -1,0 +1,13 @@
+diff --git a/modules/formats/shared.py b/modules/formats/shared.py
+index a5bd0b1f9..ba8598348 100644
+--- a/modules/formats/shared.py
++++ b/modules/formats/shared.py
+@@ -76,7 +76,7 @@ class DummyReporter:
+                  "\n".join(error_files)))
+         else:
+             msg = f"{operation} succeeded"
+-            logging.success(msg)
++            logging.info(msg)
+             self.success_msg.emit(msg)
+ 
+     def show_error(self, msg, files=()):
